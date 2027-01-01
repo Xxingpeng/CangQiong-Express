@@ -1,0 +1,22 @@
+package com.sky.mapper;
+
+import com.sky.entity.User;
+import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Select;
+
+/**
+ * <p>
+ *
+ * </p>
+ *
+ * @author xingpeng
+ * @since 2027/1/1 10:52
+ */
+@Mapper
+public interface UserMapper {
+    @Select("SELECT * FROM user WHERE openid = #{openId}")
+    User getByOpenId(String openId);
+
+
+    void insert(User user);
+}
